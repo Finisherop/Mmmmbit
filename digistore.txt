@@ -1,0 +1,159 @@
+**USERPANEL**
+
+Build a fully functional Digital Products Marketplace – User Panel.
+
+Use: HTML + Tailwind CSS + JavaScript + Firebase Firestore + Firebase Authentication.  
+Do not use Firebase Storage. Use only Firestore for all data.
+
+⚙️ General:
+- All Firebase initialization code must be embedded directly in this HTML (no external firebase.js).  
+- Use inline CSS + JS only (except Firebase CDN + Tailwind CDN).  
+- Mobile-first responsive layout.  
+- All data must come from Firestore (no dummy data).  
+
+📄 File name: user-panel.html
+
+-----------------------------------
+🧠 Data Collections (Firestore):
+- products → all product details  
+- users → user profiles, wishlist[], purchases[]  
+- orders → all completed purchases  
+- app_config → brand info (brand name + logo URL) & contact info  
+
+-----------------------------------
+📱 Features & Structure:
+
+🔹 Header:
+- Circular brand logo + brand name (fetched dynamically from app_config)
+- 3-dot menu (top-right) → opens single-page app (SPA) navigation tabs:
+  Home (default), Wishlist, Purchases, Profile, Contact Us
+
+🔹 Home Tab:
+- Search bar (real-time filter from Firestore)
+- Horizontal category chips: All, Game 🎮, App 📱, Website 🌐
+- Product grid dynamically fetched from Firestore “products”.
+- Each product card:
+  - Thumbnail
+  - Title (emoji allowed)
+  - Discount & Original price
+  - “View” button → opens Product Details modal
+
+🔹 Product Details Modal:
+- Product Image (URL)
+- Title, Description
+- Add to Wishlist → updates Firestore user doc
+- Buy Now → opens product’s Cashfree payment link
+- Watch Video → opens attached YouTube link
+- Similar Products → fetched by category
+
+🔹 Wishlist Tab:
+- Show all wishlisted products (fetched from user doc)
+- Remove button → updates Firestore
+
+🔹 Purchases Tab:
+- Fetch all orders from “orders” collection
+- Show product title, price, payment ID, date
+
+🔹 Profile Tab:
+- Show Name, Email, Total Purchases, Total Wishlist count
+- Edit Name → updates Firestore
+- Logout → Firebase Auth signOut()
+
+🔹 Contact Us Tab:
+- Fetch from “app_config” (admin email + phone)
+- Attractive card UI with icons
+
+-----------------------------------
+🎨 UI/UX:
+- Tailwind CSS for styling
+- Glassmorphism cards, hover effects, and smooth animations
+- SPA navigation using JS (no reloads)
+- Works perfectly on mobile
+
+-----------------------------------
+⚠️ Output Rules:
+- Generate full working code for **user-panel.html** only.
+- Include Firebase config placeholder & Firestore CRUD logic.
+- Code must be fully functional after adding Firebase credentials.
+- Do NOT generate admin panel in this response.
+
+
+  **//admin panel prompt*
+
+  Build a fully functional Digital Products Marketplace – Admin Panel.
+
+Use: HTML + Tailwind CSS + JavaScript + Firebase Firestore + Firebase Authentication.  
+Do not use Firebase Storage. Use only Firestore for all data.
+
+⚙️ General:
+- All Firebase initialization code must be embedded directly in this HTML (no external firebase.js).  
+- Use inline CSS + JS only (except Firebase CDN + Tailwind CDN).  
+- Mobile-first responsive layout.  
+- All CRUD operations connected to Firestore.  
+
+📄 File name: admin-panel.html  
+
+-----------------------------------
+🔐 Authentication:
+- Only accessible to admin@gmail.com / Admin123  
+- Firebase Auth login → redirects to dashboard  
+
+-----------------------------------
+📊 Tabs & Features:
+
+1️⃣ **Dashboard**
+   - Show total products, total purchases, total users, total revenue  
+   - Data fetched from Firestore  
+   - Display as 4 stat cards  
+
+2️⃣ **Upload Product**
+   - Form fields:
+     • Thumbnail URL  
+     • Product Image URL  
+     • YouTube Link  
+     • Title  
+     • Description  
+     • Category  
+     • Original Price  
+     • Discount Price  
+     • Cashfree Payment Link  
+   - On submit → Firestore “products” document added  
+
+3️⃣ **Manage Products**
+   - Fetch all products from Firestore  
+   - Show in table with Edit/Delete buttons  
+   - Edit → updates Firestore  
+   - Delete → removes product  
+
+4️⃣ **Orders**
+   - Fetch from “orders” collection  
+   - Show buyer name, product, price, payment ID, timestamp  
+
+5️⃣ **Users**
+   - Fetch from “users” collection  
+   - Show total purchases & wishlist count  
+   - Option to remove user  
+
+6️⃣ **Contact Info**
+   - Fetch & update admin email + phone → updates “app_config”  
+
+7️⃣ **Brand Settings (⭐ New Feature Added)**
+   - Fetch & update:
+     - Brand Name  
+     - Brand Logo URL  
+   - Updates stored in Firestore “app_config”
+   - The User Panel automatically displays updated logo & brand name in its header  
+
+-----------------------------------
+🎨 UI/UX:
+- Tailwind CSS  
+- Modern dashboard layout, glass cards, hover & fade animations  
+- Tab switching handled by JS (SPA style)  
+- Responsive design for mobile  
+
+-----------------------------------
+⚠️ Output Rules:
+- Generate full code for **admin-panel.html** only.  
+- Include Firebase config placeholder & Firestore CRUD logic.  
+- Code must be ready to use after inserting Firebase credentials.  
+- Do NOT generate user panel in this response.
